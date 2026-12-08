@@ -12,15 +12,18 @@ containerization works under the hood without relying on pre-built images from D
 This project heavily relies on Docker to virtualize the different services required for a functional LEMP (Linux, Nginx,
 MariaDB, PHP) stack customized for WordPress.
 
-## Prerequisites
+## Instructions
+
+### Prerequisites
 
 Before running the project, ensure you have the following installed on your host machine:
 
 - A Virtual Machine (e.g., using VirtualBox, VMware, or UTM) running a Linux distribution (like Debian or Ubuntu).
 - Docker and Docker Compose installed inside the VM.
 - Git to clone the repository.
+- `mkcert` and `curl` on the host, which `make` uses to create the TLS certificate and download WordPress.
 
-## Compilation and Execution
+### Compilation and Execution
 
 1. Clone the repository
 2. Ensure your `.env` file is present in the `srcs/` directory. An example env file has been provided.
@@ -80,7 +83,7 @@ Before running the project, ensure you have the following installed on your host
 - [WordPress Installation Guide](https://wordpress.org/support/article/how-to-install-wordpress/)
 - [MariaDB Knowledge Base](https://mariadb.com/kb/en/documentation/)
 
-## AI Usage
+### AI Usage
 
 - When encountering errors during the Docker build process or container networking, AI tools provided insights into
   troubleshooting Nginx configuration syntax errors and `docker compose` volume mounting issues.
@@ -88,4 +91,4 @@ Before running the project, ensure you have the following installed on your host
 
 ## Bonus: ASCII Art
 
-[Click here for the full ASCII art shown during post-initalization. (probably not worth the 2-3hrs spent on this but wtv)](bubbles.png)
+[Click here for the full ASCII art shown during post-initalization. (probably not worth the 2-3hrs spent on this but wtv)](assets/bubbles.png)

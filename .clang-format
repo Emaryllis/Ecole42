@@ -1,8 +1,6 @@
-Language: Cpp
-Standard: c++03
+---
+# Shared by C and C++
 AlignOperands: true
-BreakBeforeBraces: Allman
-ColumnLimit: 80
 IncludeCategories:
   - Regex: '^<.*'
     Priority: 1
@@ -12,7 +10,6 @@ IncludeCategories:
     Priority: 3
 IncludeIsMainRegex: '([-_](test|unittest))?$'
 IndentWidth: 4
-InsertNewlineAtEOF: true
 MacroBlockBegin: ''
 MacroBlockEnd: ''
 MaxEmptyLinesToKeep: 1
@@ -21,4 +18,23 @@ PointerAlignment: Right
 SpaceInEmptyParentheses: false
 SpacesInAngles: false
 TabWidth: 4
+---
+# 42 Norm style. Needs clang-format 20 or newer for "Language: C".
+Language: C
+BreakBeforeBraces: Allman
+ColumnLimit: 80
+InsertNewlineAtEOF: true
 UseTab: Always
+---
+# Personal C++ style
+Language: Cpp
+Standard: c++03
+AccessModifierOffset: -4
+BreakBeforeBraces: Attach
+ColumnLimit: 0
+IndentCaseLabels: true
+InsertNewlineAtEOF: false
+SpaceAfterCStyleCast: true
+SpaceBeforeCtorInitializerColon: false
+SpaceBeforeInheritanceColon: false
+UseTab: AlignWithSpaces

@@ -1,4 +1,5 @@
 minified-*.txt
+*.log
 
 # Makefile build artifacts
 *.o

@@ -12,17 +12,17 @@ if [ ! -d "/var/lib/mysql/mysql" ]; then
   export MYSQL_PASSWORD="$(cat /run/secrets/db_password)"
 
   envsubst < /tmp/init.sql.template > /tmp/init.sql
-  rm -f /tmp/init.sql.template
-
-  mysqld --user=mysql --bind-address=0.0.0.0 --init-file=/tmp/init.sql &
-  MYSQL_PID=$!
-
-  until mysqladmin ping -h 127.0.0.1 --silent 2>/dev/null; do sleep 1; done
-
-  rm -f /tmp/init.sql
   unset MYSQL_ROOT_PASSWORD MYSQL_PASSWORD
+
+  # Bootstrap mode runs the SQL and exits, so no server is left in the background
+  if ! mysqld --user=mysql --bootstrap < /tmp/init.sql; then
+    rm -f /tmp/init.sql
+    echo "MariaDB initialization failed" >&2
+    exit 1
+  fi
+  rm -f /tmp/init.sql /tmp/init.sql.template
   chown -R mysql:mysql /var/lib/mysql /run/mysqld
-  wait $MYSQL_PID
-else
-    exec mysqld --user=mysql --bind-address=0.0.0.0
 fi
+
+# exec replaces this shell, so mysqld is PID 1 and receives docker's SIGTERM
+exec mysqld --user=mysql --bind-address=0.0.0.0

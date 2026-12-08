@@ -1,0 +1,10 @@
+# C headers follow the 42 Norm, which clang-format would treat as C++
+**/*.h
+
+# Files provided by the exam, kept exactly as given
+Common_Core_Exams/Exam05/level1/polyset/bag.hpp
+Common_Core_Exams/Exam05/level1/polyset/searchable_bag.hpp
+Common_Core_Exams/Exam05/level1/polyset/array_bag.hpp
+Common_Core_Exams/Exam05/level1/polyset/array_bag.cpp
+Common_Core_Exams/Exam05/level1/polyset/tree_bag.hpp
+Common_Core_Exams/Exam05/level1/polyset/tree_bag.cpp

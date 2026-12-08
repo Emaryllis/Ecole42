@@ -1,5 +1,6 @@
 services:
   mariadb:
+    image: mariadb:inception
     build: ./requirements/mariadb
     container_name: mariadb
     environment:
@@ -20,6 +21,7 @@ services:
       retries: 3
 
   nginx:
+    image: nginx:inception
     build:
       context: ./requirements/nginx
       args:
@@ -43,6 +45,7 @@ services:
       start_period: 5s
 
   wordpress:
+    image: wordpress:inception
     build: ./requirements/wordpress
     container_name: wordpress
     environment:
